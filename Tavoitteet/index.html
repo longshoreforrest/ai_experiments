@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Seuraa vuoden 2026 tavoitteidesi toteutumista tyylikkäällä ja modernilla sovelluksella">
+    <title>Tavoitteet 2026 - Vuoden Tavoiteseuranta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== CSS Variables & Design Tokens ===== */
+        :root {
+            /* Color Palette - Modern Dark Theme */
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+
+            /* Accent Colors */
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-tertiary: #a855f7;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+
+            /* Status Colors */
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.15);
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.15);
+
+            /* Category Colors */
+            --cat-terveys: #10b981;
+            --cat-työ: #3b82f6;
+            --cat-oppiminen: #f59e0b;
+            --cat-talous: #22c55e;
+            --cat-ihmissuhteet: #ec4899;
+            --cat-harrastukset: #8b5cf6;
+            --cat-muu: #6b7280;
+
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+
+            /* Borders & Shadows */
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
+            --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.3);
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+            --transition-slow: 400ms ease;
+        }
+
+        /* ===== Base Styles ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== App Container ===== */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            position: relative;
+        }
+
+        /* ===== Animated Background ===== */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-primary);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-secondary);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-tertiary);
+            top: 50%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(50px, -50px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(-50px, -30px) scale(1.02);
+            }
+        }
+
+        /* ===== Header ===== */
+        .header {
+            backdrop-filter: blur(20px);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-card);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .year-badge {
+            display: inline-block;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: var(--bg-secondary);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+
+        .stat-pill:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            font-size: 1.25rem;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ===== Language Switcher ===== */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: var(--bg-secondary);
+            padding: var(--spacing-xs);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-btn {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-gradient);
+            color: var(--text-primary);
+        }
+
+        /* ===== Progress Overview ===== */
+        .progress-overview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xl);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .progress-ring-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: var(--bg-secondary);
+            stroke-width: 12;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 534;
+            stroke-dashoffset: 534;
+            transition: stroke-dashoffset 1s ease-out;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+        }
+
+        .progress-ring-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .progress-percentage {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-label {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .year-progress {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .year-progress-bar {
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .year-progress-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-full);
+            transition: width 1s ease-out;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        .year-progress-label {
+            display: block;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* ===== Goals Progress Chart ===== */
+        .progress-chart-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .chart-title-icon {
+            font-size: 1.5rem;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 60px;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .chart-goal-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .chart-goal-emoji {
+            font-size: 1rem;
+        }
+
+        .chart-bar-container {
+            height: 24px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chart-bar {
+            height: 100%;
+            border-radius: var(--radius-md);
+            transition: width 1s ease-out;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: var(--spacing-sm);
+            min-width: 0;
+        }
+
+        .chart-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .chart-bar.completed {
+            background: var(--success) !important;
+        }
+
+        .chart-percentage {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: right;
+            color: var(--text-secondary);
+        }
+
+        .chart-empty {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-muted);
+        }
+
+        .chart-empty-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .chart-row {
+                grid-template-columns: 120px 1fr 50px;
+            }
+
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+            }
+        }
+
+        /* ===== Add Goal Section ===== */
+        .add-goal-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .add-goal-toggle {
+            width: 100%;
+            padding: var(--spacing-lg);
+            background: var(--bg-card);
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            transition: var(--transition-normal);
+        }
+
+        .add-goal-toggle:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: var(--transition-fast);
+        }
+
+        .add-goal-toggle:hover .toggle-icon {
+            transform: rotate(90deg);
+        }
+
+        .add-goal-form {
+            display: none;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            animation: slideDown 0.3s ease;
+        }
+
+        .add-goal-form.active {
+            display: block;
+        }
+
+        .add-goal-toggle.hidden {
+            display: none;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .close-form-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .close-form-btn:hover {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition-slow);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-icon {
+            transition: var(--transition-fast);
+        }
+
+        .submit-btn:hover .btn-icon {
+            transform: translateX(4px);
+        }
+
+        /* ===== Category Filters ===== */
+        .category-filters {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            padding: var(--spacing-sm);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: var(--text-primary);
+        }
+
+        /* ===== Goals Grid ===== */
+        .goals-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .goal-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            transition: var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--category-color, var(--accent-primary));
+            transition: var(--transition-fast);
+        }
+
+        .goal-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .goal-card:hover::before {
+            width: 6px;
+        }
+
+        .goal-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .goal-category-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: var(--category-color-soft, rgba(99, 102, 241, 0.15));
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--category-color, var(--accent-primary));
+        }
+
+        .goal-status {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            transition: var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .goal-status.completed {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .goal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.4;
+        }
+
+        .goal-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-lg);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .goal-progress {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .goal-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .goal-progress-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .goal-progress-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--category-color, var(--accent-primary));
+        }
+
+        .goal-progress-bar {
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .goal-progress-fill {
+            height: 100%;
+            background: var(--category-color, var(--accent-primary));
+            border-radius: var(--radius-full);
+            transition: width 0.5s ease;
+        }
+
+        .goal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .goal-deadline {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .goal-milestones-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== Empty State ===== */
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            display: none;
+        }
+
+        .empty-state.active {
+            display: block;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+        }
+
+        /* ===== Modal ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: var(--spacing-lg);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-lg);
+            right: var(--spacing-lg);
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .modal-content {
+            padding: var(--spacing-xl);
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .modal-header {
+            margin-bottom: var(--spacing-xl);
+            padding-right: 50px;
+        }
+
+        .modal-category {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: var(--category-color-soft);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--category-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .modal-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .modal-section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .modal-progress-bar {
+            height: 12px;
+            background: var(--bg-card);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .modal-progress-fill {
+            height: 100%;
+            background: var(--category-color);
+            border-radius: var(--radius-full);
+            transition: width 0.5s ease;
+        }
+
+        .modal-progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .milestones-list {
+            list-style: none;
+        }
+
+        .milestone-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .milestone-item:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .milestone-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            transition: var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .milestone-item.completed .milestone-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .milestone-text {
+            flex: 1;
+        }
+
+        .milestone-item.completed .milestone-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .modal-btn-primary {
+            background: var(--accent-gradient);
+            border: none;
+            color: var(--text-primary);
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .modal-btn-danger {
+            background: var(--danger-soft);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .modal-btn-danger:hover {
+            background: var(--danger);
+            color: var(--text-primary);
+        }
+
+        /* ===== Confirm Modal ===== */
+        .confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: var(--spacing-lg);
+        }
+
+        .confirm-overlay.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .confirm-modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.2s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .confirm-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .confirm-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .confirm-message {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .confirm-btn {
+            flex: 1;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .confirm-btn-cancel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .confirm-btn-cancel:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        .confirm-btn-delete {
+            background: var(--danger);
+            border: none;
+            color: var(--text-primary);
+        }
+
+        .confirm-btn-delete:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-text {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* ===== Data Actions ===== */
+        .data-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .data-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .data-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .data-btn-export {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .data-btn-export:hover {
+            background: var(--success-soft);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .data-btn-import {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .data-btn-import:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .data-btn-icon {
+            font-size: 1.1rem;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* ===== Toast Notification ===== */
+        .toast {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md) var(--spacing-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-success {
+            border-color: var(--success);
+        }
+
+        .toast-error {
+            border-color: var(--danger);
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+        }
+
+        /* ===== Category Colors ===== */
+        [data-category="terveys"] {
+            --category-color: var(--cat-terveys);
+            --category-color-soft: rgba(16, 185, 129, 0.15);
+        }
+
+        [data-category="työ"] {
+            --category-color: var(--cat-työ);
+            --category-color-soft: rgba(59, 130, 246, 0.15);
+        }
+
+        [data-category="oppiminen"] {
+            --category-color: var(--cat-oppiminen);
+            --category-color-soft: rgba(245, 158, 11, 0.15);
+        }
+
+        [data-category="talous"] {
+            --category-color: var(--cat-talous);
+            --category-color-soft: rgba(34, 197, 94, 0.15);
+        }
+
+        [data-category="ihmissuhteet"] {
+            --category-color: var(--cat-ihmissuhteet);
+            --category-color-soft: rgba(236, 72, 153, 0.15);
+        }
+
+        [data-category="harrastukset"] {
+            --category-color: var(--cat-harrastukset);
+            --category-color-soft: rgba(139, 92, 246, 0.15);
+        }
+
+        [data-category="muu"] {
+            --category-color: var(--cat-muu);
+            --category-color-soft: rgba(107, 114, 128, 0.15);
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .app-container {
+                padding: var(--spacing-md);
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-filters {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: var(--spacing-sm);
+            }
+
+            .filter-btn {
+                flex-shrink: 0;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="background-animation">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <h1>Tavoitteet <span class="year-badge">2026</span></h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-pill" id="completedStat">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-value">0</span>
+                        <span class="stat-label" data-i18n="completed">Valmista</span>
+                    </div>
+                    <div class="stat-pill" id="progressStat">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-value">0%</span>
+                        <span class="stat-label" data-i18n="progress">Edistyminen</span>
+                    </div>
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" data-lang="fi">FI</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Overview -->
+        <section class="progress-overview">
+            <div class="progress-ring-container">
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1" />
+                            <stop offset="50%" style="stop-color:#8b5cf6" />
+                            <stop offset="100%" style="stop-color:#a855f7" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="progress-ring-bg" cx="100" cy="100" r="85" />
+                    <circle class="progress-ring-fill" cx="100" cy="100" r="85" id="progressRing" />
+                </svg>
+                <div class="progress-ring-content">
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                    <span class="progress-label">Vuoden edistyminen</span>
+                </div>
+            </div>
+            <div class="year-progress">
+                <div class="year-progress-bar">
+                    <div class="year-progress-fill" id="yearProgressFill"></div>
+                </div>
+                <span class="year-progress-label" id="yearProgressLabel">Vuodesta kulunut: 0%</span>
+            </div>
+        </section>
+
+        <!-- Progress Chart -->
+        <section class="progress-chart-section" id="progressChartSection">
+            <div class="chart-header">
+                <h2 class="chart-title">
+                    <span class="chart-title-icon">📊</span>
+                    Tavoitteiden edistyminen
+                </h2>
+                <div class="chart-legend" id="chartLegend">
+                    <!-- Legend items will be rendered here -->
+                </div>
+            </div>
+            <div class="chart-container" id="chartContainer">
+                <!-- Chart rows will be rendered here -->
+            </div>
+        </section>
+
+        <!-- Add Goal Form -->
+        <section class="add-goal-section">
+            <button class="add-goal-toggle" id="addGoalToggle">
+                <span class="toggle-icon">+</span>
+                <span>Lisää uusi tavoite</span>
+            </button>
+            <form class="add-goal-form" id="addGoalForm">
+                <div class="form-header">
+                    <h2>Uusi tavoite</h2>
+                    <button type="button" class="close-form-btn" id="closeFormBtn">×</button>
+                </div>
+                <div class="form-group">
+                    <label for="goalTitle">Tavoitteen nimi</label>
+                    <input type="text" id="goalTitle" placeholder="Esim. Opettele uusi kieli" required>
+                </div>
+                <div class="form-group">
+                    <label for="goalDescription">Kuvaus (valinnainen)</label>
+                    <textarea id="goalDescription" placeholder="Kuvaile tavoitettasi tarkemmin..." rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="goalCategory">Kategoria</label>
+                        <select id="goalCategory">
+                            <option value="terveys">🏃 Terveys</option>
+                            <option value="työ">💼 Työ</option>
+                            <option value="oppiminen">📚 Oppiminen</option>
+                            <option value="talous">💰 Talous</option>
+                            <option value="ihmissuhteet">❤️ Ihmissuhteet</option>
+                            <option value="harrastukset">🎨 Harrastukset</option>
+                            <option value="muu">✨ Muu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDeadline">Tavoitepäivä</label>
+                        <input type="date" id="goalDeadline" value="2026-12-31">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="goalMilestones">Välitavoitteet (pilkulla erotettuna)</label>
+                    <input type="text" id="goalMilestones" placeholder="Esim. Aloita kurssi, Suorita puolet, Valmis">
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>Lisää tavoite</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="all">
+                <span>🎯</span> Kaikki
+            </button>
+            <button class="filter-btn" data-category="terveys">
+                <span>🏃</span> Terveys
+            </button>
+            <button class="filter-btn" data-category="työ">
+                <span>💼</span> Työ
+            </button>
+            <button class="filter-btn" data-category="oppiminen">
+                <span>📚</span> Oppiminen
+            </button>
+            <button class="filter-btn" data-category="talous">
+                <span>💰</span> Talous
+            </button>
+            <button class="filter-btn" data-category="ihmissuhteet">
+                <span>❤️</span> Ihmissuhteet
+            </button>
+            <button class="filter-btn" data-category="harrastukset">
+                <span>🎨</span> Harrastukset
+            </button>
+            <button class="filter-btn" data-category="muu">
+                <span>✨</span> Muu
+            </button>
+        </section>
+
+        <!-- Goals Grid -->
+        <section class="goals-section">
+            <div class="goals-grid" id="goalsGrid">
+                <!-- Goals will be rendered here -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🎯</div>
+                <h3>Ei vielä tavoitteita</h3>
+                <p>Lisää ensimmäinen tavoitteesi aloittaaksesi matkan kohti unelmiasi!</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="data-actions">
+                <button class="data-btn data-btn-export" id="exportBtn" title="Tallenna tavoitteet tiedostoon">
+                    <span class="data-btn-icon">📥</span>
+                    <span>Vie tavoitteet</span>
+                </button>
+                <button class="data-btn data-btn-import" id="importBtn" title="Lataa tavoitteet tiedostosta">
+                    <span class="data-btn-icon">📤</span>
+                    <span>Tuo tavoitteet</span>
+                </button>
+                <input type="file" id="fileInput" accept=".json">
+            </div>
+            <p class="footer-text">🌟 Jokainen askel vie sinua lähemmäs unelmiasi • Vuosi 2026</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon">✅</span>
+        <span class="toast-message" id="toastMessage">Toiminto onnistui</span>
+    </div>
+
+    <!-- Goal Detail Modal -->
+    <div class="modal-overlay" id="goalModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Modal content will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="confirm-overlay" id="confirmModal">
+        <div class="confirm-modal">
+            <div class="confirm-icon">⚠️</div>
+            <h3 class="confirm-title">Poista tavoite</h3>
+            <p class="confirm-message">Haluatko varmasti poistaa tämän tavoitteen? Tätä toimintoa ei voi perua.</p>
+            <div class="confirm-actions">
+                <button class="confirm-btn confirm-btn-cancel" id="confirmCancel">Peruuta</button>
+                <button class="confirm-btn confirm-btn-delete" id="confirmDelete">Poista</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        /**
+         * Tavoitteet 2026 - Goals Tracking Application
+         * A modern, feature-rich goal tracking app with local storage persistence
+         */
+
+        // ===== State Management =====
+        let goals = [];
+        let activeFilter = 'all';
+        let currentLang = localStorage.getItem('tavoitteet_lang') || 'fi';
+
+        // ===== Internationalization =====
+        const TRANSLATIONS = {
+            fi: {
+                // Header
+                appTitle: 'Tavoitteet',
+                completed: 'Valmista',
+                progress: 'Edistyminen',
+
+                // Progress section
+                yearProgress: 'Vuoden edistyminen',
+                yearElapsed: 'Vuodesta kulunut',
+
+                // Chart
+                chartTitle: 'Tavoitteiden edistyminen',
+
+                // Form
+                addGoal: 'Lisää uusi tavoite',
+                newGoal: 'Uusi tavoite',
+                goalName: 'Tavoitteen nimi',
+                goalNamePlaceholder: 'Esim. Opettele uusi kieli',
+                description: 'Kuvaus (valinnainen)',
+                descriptionPlaceholder: 'Kuvaile tavoitettasi tarkemmin...',
+                category: 'Kategoria',
+                deadline: 'Tavoitepäivä',
+                milestones: 'Välitavoitteet (pilkulla erotettuna)',
+                milestonesPlaceholder: 'Esim. Aloita kurssi, Suorita puolet, Valmis',
+                submit: 'Lisää tavoite',
+
+                // Categories
+                all: 'Kaikki',
+                health: 'Terveys',
+                work: 'Työ',
+                learning: 'Oppiminen',
+                finance: 'Talous',
+                relationships: 'Ihmissuhteet',
+                hobbies: 'Harrastukset',
+                other: 'Muu',
+
+                // Goals
+                progressLabel: 'Edistyminen',
+                milestonesCount: 'välitavoitetta',
+
+                // Empty state
+                noGoals: 'Ei vielä tavoitteita',
+                noGoalsDesc: 'Lisää ensimmäinen tavoitteesi aloittaaksesi matkan kohti unelmiasi!',
+
+                // Modal
+                markComplete: 'Merkitse valmiiksi',
+                markIncomplete: 'Merkitse kesken',
+                deleteGoal: 'Poista tavoite',
+                milestonesTitle: 'Välitavoitteet',
+                goalLabel: 'Tavoite',
+
+                // Confirm
+                confirmTitle: 'Poista tavoite',
+                confirmMessage: 'Haluatko varmasti poistaa tämän tavoitteen? Tätä toimintoa ei voi perua.',
+                cancel: 'Peruuta',
+                delete: 'Poista',
+
+                // Export/Import
+                exportGoals: 'Vie tavoitteet',
+                importGoals: 'Tuo tavoitteet',
+                exportSuccess: 'tavoitetta viety onnistuneesti!',
+                noGoalsToExport: 'Ei tavoitteita vietäväksi',
+                importError: 'Virhe tuonnissa',
+                newGoalsImported: 'uutta',
+                goalsUpdated: 'päivitetty',
+                goalsImported: 'tavoitetta tuotu',
+
+                // Footer
+                footerText: 'Jokainen askel vie sinua lähemmäs unelmiasi • Vuosi 2026'
+            },
+            en: {
+                // Header
+                appTitle: 'Goals',
+                completed: 'Completed',
+                progress: 'Progress',
+
+                // Progress section
+                yearProgress: 'Year progress',
+                yearElapsed: 'Year elapsed',
+
+                // Chart
+                chartTitle: 'Goals Progress',
+
+                // Form
+                addGoal: 'Add new goal',
+                newGoal: 'New goal',
+                goalName: 'Goal name',
+                goalNamePlaceholder: 'E.g. Learn a new language',
+                description: 'Description (optional)',
+                descriptionPlaceholder: 'Describe your goal in detail...',
+                category: 'Category',
+                deadline: 'Target date',
+                milestones: 'Milestones (comma separated)',
+                milestonesPlaceholder: 'E.g. Start course, Complete half, Done',
+                submit: 'Add goal',
+
+                // Categories
+                all: 'All',
+                health: 'Health',
+                work: 'Work',
+                learning: 'Learning',
+                finance: 'Finance',
+                relationships: 'Relationships',
+                hobbies: 'Hobbies',
+                other: 'Other',
+
+                // Goals
+                progressLabel: 'Progress',
+                milestonesCount: 'milestones',
+
+                // Empty state
+                noGoals: 'No goals yet',
+                noGoalsDesc: 'Add your first goal to start your journey towards your dreams!',
+
+                // Modal
+                markComplete: 'Mark as complete',
+                markIncomplete: 'Mark as incomplete',
+                deleteGoal: 'Delete goal',
+                milestonesTitle: 'Milestones',
+                goalLabel: 'Goal',
+
+                // Confirm
+                confirmTitle: 'Delete goal',
+                confirmMessage: 'Are you sure you want to delete this goal? This action cannot be undone.',
+                cancel: 'Cancel',
+                delete: 'Delete',
+
+                // Export/Import
+                exportGoals: 'Export goals',
+                importGoals: 'Import goals',
+                exportSuccess: 'goals exported successfully!',
+                noGoalsToExport: 'No goals to export',
+                importError: 'Import error',
+                newGoalsImported: 'new',
+                goalsUpdated: 'updated',
+                goalsImported: 'goals imported',
+
+                // Footer
+                footerText: 'Every step brings you closer to your dreams • Year 2026'
+            }
+        };
+
+        function t(key) {
+            return TRANSLATIONS[currentLang][key] || key;
+        }
+
+        // ===== Category Configuration =====
+        function getCategories() {
+            return {
+                terveys: { emoji: '🏃', name: t('health'), key: 'health' },
+                työ: { emoji: '💼', name: t('work'), key: 'work' },
+                oppiminen: { emoji: '📚', name: t('learning'), key: 'learning' },
+                talous: { emoji: '💰', name: t('finance'), key: 'finance' },
+                ihmissuhteet: { emoji: '❤️', name: t('relationships'), key: 'relationships' },
+                harrastukset: { emoji: '🎨', name: t('hobbies'), key: 'hobbies' },
+                muu: { emoji: '✨', name: t('other'), key: 'other' }
+            };
+        }
+
+        let CATEGORIES = getCategories();
+
+        // ===== DOM Elements =====
+        const elements = {
+            addGoalToggle: document.getElementById('addGoalToggle'),
+            addGoalForm: document.getElementById('addGoalForm'),
+            closeFormBtn: document.getElementById('closeFormBtn'),
+            goalsGrid: document.getElementById('goalsGrid'),
+            emptyState: document.getElementById('emptyState'),
+            categoryFilters: document.getElementById('categoryFilters'),
+            goalModal: document.getElementById('goalModal'),
+            modalClose: document.getElementById('modalClose'),
+            modalContent: document.getElementById('modalContent'),
+            progressRing: document.getElementById('progressRing'),
+            progressPercentage: document.getElementById('progressPercentage'),
+            yearProgressFill: document.getElementById('yearProgressFill'),
+            yearProgressLabel: document.getElementById('yearProgressLabel'),
+            completedStat: document.getElementById('completedStat'),
+            progressStat: document.getElementById('progressStat')
+        };
+
+        // ===== Initialization =====
+        function init() {
+            loadGoals();
+            setupEventListeners();
+            setupLanguageSwitcher();
+            applyLanguage();
+            updateUI();
+            updateYearProgress();
+        }
+
+        // ===== Language Switcher =====
+        function setupLanguageSwitcher() {
+            const langBtns = document.querySelectorAll('.lang-btn');
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.dataset.lang;
+                    if (lang !== currentLang) {
+                        currentLang = lang;
+                        localStorage.setItem('tavoitteet_lang', lang);
+
+                        // Update button states
+                        langBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+
+                        // Refresh categories and UI
+                        CATEGORIES = getCategories();
+                        applyLanguage();
+                        updateUI();
+                    }
+                });
+
+                // Set initial active state
+                if (btn.dataset.lang === currentLang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function applyLanguage() {
+            // Update HTML lang attribute
+            document.documentElement.lang = currentLang;
+
+            // Update title
+            document.title = `${t('appTitle')} 2026`;
+            document.querySelector('.logo h1').innerHTML = `${t('appTitle')} <span class="year-badge">2026</span>`;
+
+            // Update stats labels
+            document.querySelector('[data-i18n="completed"]').textContent = t('completed');
+            document.querySelector('[data-i18n="progress"]').textContent = t('progress');
+
+            // Update progress section
+            document.querySelector('.progress-label').textContent = t('yearProgress');
+
+            // Update chart title
+            const chartTitle = document.querySelector('.chart-title');
+            if (chartTitle) {
+                chartTitle.innerHTML = `<span class="chart-title-icon">📊</span> ${t('chartTitle')}`;
+            }
+
+            // Update add goal button
+            const addGoalToggle = document.getElementById('addGoalToggle');
+            if (addGoalToggle) {
+                addGoalToggle.innerHTML = `<span class="toggle-icon">+</span><span>${t('addGoal')}</span>`;
+            }
+
+            // Update form
+            document.querySelector('.form-header h2').textContent = t('newGoal');
+            document.querySelector('label[for="goalTitle"]').textContent = t('goalName');
+            document.getElementById('goalTitle').placeholder = t('goalNamePlaceholder');
+            document.querySelector('label[for="goalDescription"]').textContent = t('description');
+            document.getElementById('goalDescription').placeholder = t('descriptionPlaceholder');
+            document.querySelector('label[for="goalCategory"]').textContent = t('category');
+            document.querySelector('label[for="goalDeadline"]').textContent = t('deadline');
+            document.querySelector('label[for="goalMilestones"]').textContent = t('milestones');
+            document.getElementById('goalMilestones').placeholder = t('milestonesPlaceholder');
+            document.querySelector('.submit-btn span:first-child').textContent = t('submit');
+
+            // Update category select options
+            const categorySelect = document.getElementById('goalCategory');
+            const catKeys = ['terveys', 'työ', 'oppiminen', 'talous', 'ihmissuhteet', 'harrastukset', 'muu'];
+            catKeys.forEach(key => {
+                const option = categorySelect.querySelector(`option[value="${key}"]`);
+                if (option) {
+                    option.textContent = `${CATEGORIES[key].emoji} ${CATEGORIES[key].name}`;
+                }
+            });
+
+            // Update filter buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const filterMapping = {
+                'all': { emoji: '🎯', key: 'all' },
+                'terveys': { emoji: '🏃', key: 'health' },
+                'työ': { emoji: '💼', key: 'work' },
+                'oppiminen': { emoji: '📚', key: 'learning' },
+                'talous': { emoji: '💰', key: 'finance' },
+                'ihmissuhteet': { emoji: '❤️', key: 'relationships' },
+                'harrastukset': { emoji: '🎨', key: 'hobbies' },
+                'muu': { emoji: '✨', key: 'other' }
+            };
+            filterBtns.forEach(btn => {
+                const cat = btn.dataset.category;
+                const mapping = filterMapping[cat];
+                if (mapping) {
+                    btn.innerHTML = `<span>${mapping.emoji}</span> ${t(mapping.key)}`;
+                }
+            });
+
+            // Update empty state
+            document.querySelector('.empty-state h3').textContent = t('noGoals');
+            document.querySelector('.empty-state p').textContent = t('noGoalsDesc');
+
+            // Update confirm modal
+            document.querySelector('.confirm-title').textContent = t('confirmTitle');
+            document.querySelector('.confirm-message').textContent = t('confirmMessage');
+            document.getElementById('confirmCancel').textContent = t('cancel');
+            document.getElementById('confirmDelete').textContent = t('delete');
+
+            // Update export/import buttons
+            document.querySelector('.data-btn-export span:last-child').textContent = t('exportGoals');
+            document.querySelector('.data-btn-import span:last-child').textContent = t('importGoals');
+
+            // Update footer
+            document.querySelector('.footer-text').textContent = `🌟 ${t('footerText')}`;
+        }
+
+        // ===== Event Listeners =====
+        function setupEventListeners() {
+            // Form toggle
+            elements.addGoalToggle.addEventListener('click', () => toggleForm(true));
+            elements.closeFormBtn.addEventListener('click', () => toggleForm(false));
+
+            // Form submission
+            elements.addGoalForm.addEventListener('submit', handleFormSubmit);
+
+            // Category filters
+            elements.categoryFilters.addEventListener('click', handleFilterClick);
+
+            // Modal
+            elements.modalClose.addEventListener('click', closeModal);
+            elements.goalModal.addEventListener('click', (e) => {
+                if (e.target === elements.goalModal) closeModal();
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    toggleForm(false);
+                }
+            });
+        }
+
+        // ===== Form Handling =====
+        function toggleForm(show) {
+            if (show) {
+                elements.addGoalToggle.classList.add('hidden');
+                elements.addGoalForm.classList.add('active');
+                document.getElementById('goalTitle').focus();
+            } else {
+                elements.addGoalToggle.classList.remove('hidden');
+                elements.addGoalForm.classList.remove('active');
+                elements.addGoalForm.reset();
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('goalTitle').value.trim();
+            const description = document.getElementById('goalDescription').value.trim();
+            const category = document.getElementById('goalCategory').value;
+            const deadline = document.getElementById('goalDeadline').value;
+            const milestonesInput = document.getElementById('goalMilestones').value.trim();
+
+            // Parse milestones
+            const milestones = milestonesInput
+                ? milestonesInput.split(',').map((m, index) => ({
+                    id: Date.now() + index,
+                    text: m.trim(),
+                    completed: false
+                }))
+                : [];
+
+            const newGoal = {
+                id: Date.now(),
+                title,
+                description,
+                category,
+                deadline,
+                milestones,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+
+            goals.push(newGoal);
+            saveGoals();
+            updateUI();
+            toggleForm(false);
+
+            // Animate the new card
+            setTimeout(() => {
+                const newCard = document.querySelector(`[data-goal-id="${newGoal.id}"]`);
+                if (newCard) {
+                    newCard.style.animation = 'slideUp 0.5s ease';
+                }
+            }, 50);
+        }
+
+        // ===== Filter Handling =====
+        function handleFilterClick(e) {
+            const filterBtn = e.target.closest('.filter-btn');
+            if (!filterBtn) return;
+
+            // Update active state
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            filterBtn.classList.add('active');
+
+            activeFilter = filterBtn.dataset.category;
+            renderGoals();
+        }
+
+        // ===== Goal Rendering =====
+        function renderGoals() {
+            const filteredGoals = activeFilter === 'all'
+                ? goals
+                : goals.filter(g => g.category === activeFilter);
+
+            if (filteredGoals.length === 0) {
+                elements.goalsGrid.innerHTML = '';
+                elements.emptyState.classList.add('active');
+                return;
+            }
+
+            elements.emptyState.classList.remove('active');
+
+            elements.goalsGrid.innerHTML = filteredGoals.map(goal => {
+                const progress = calculateGoalProgress(goal);
+                const cat = CATEGORIES[goal.category];
+                const deadlineDate = new Date(goal.deadline);
+                const formattedDeadline = deadlineDate.toLocaleDateString('fi-FI', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+
+                return `
+            <article class="goal-card" data-category="${goal.category}" data-goal-id="${goal.id}">
+                <div class="goal-card-header">
+                    <span class="goal-category-badge">
+                        <span>${cat.emoji}</span>
+                        ${cat.name}
+                    </span>
+                    <button class="goal-status ${goal.completed ? 'completed' : ''}" 
+                            onclick="event.stopPropagation(); toggleGoalComplete(${goal.id})"
+                            aria-label="${goal.completed ? 'Merkitse kesken' : 'Merkitse valmiiksi'}">
+                        ${goal.completed ? '✓' : ''}
+                    </button>
+                </div>
+                <h3 class="goal-title">${escapeHtml(goal.title)}</h3>
+                ${goal.description ? `<p class="goal-description">${escapeHtml(goal.description)}</p>` : ''}
+                <div class="goal-progress">
+                    <div class="goal-progress-header">
+                        <span class="goal-progress-label">Edistyminen</span>
+                        <span class="goal-progress-value">${progress}%</span>
+                    </div>
+                    <div class="goal-progress-bar">
+                        <div class="goal-progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                </div>
+                <div class="goal-footer">
+                    <span class="goal-deadline">
+                        📅 ${formattedDeadline}
+                    </span>
+                    ${goal.milestones.length > 0
+                        ? `<span class="goal-milestones-count">
+                            ${goal.milestones.filter(m => m.completed).length}/${goal.milestones.length} välitavoitetta
+                           </span>`
+                        : ''}
+                </div>
+            </article>
+        `;
+            }).join('');
+
+            // Add click listeners to goal cards
+            document.querySelectorAll('.goal-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const goalId = parseInt(card.dataset.goalId);
+                    openGoalModal(goalId);
+                });
+            });
+        }
+
+        function calculateGoalProgress(goal) {
+            if (goal.completed) return 100;
+            if (goal.milestones.length === 0) return 0;
+
+            const completedMilestones = goal.milestones.filter(m => m.completed).length;
+            return Math.round((completedMilestones / goal.milestones.length) * 100);
+        }
+
+        // ===== Modal Handling =====
+        function openGoalModal(goalId) {
+            const goal = goals.find(g => g.id === goalId);
+            if (!goal) return;
+
+            const progress = calculateGoalProgress(goal);
+            const cat = CATEGORIES[goal.category];
+            const deadlineDate = new Date(goal.deadline);
+            const formattedDeadline = deadlineDate.toLocaleDateString('fi-FI', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            elements.modalContent.innerHTML = `
+        <div class="modal-header" data-category="${goal.category}">
+            <span class="modal-category">
+                ${cat.emoji} ${cat.name}
+            </span>
+            <h2 class="modal-title">${escapeHtml(goal.title)}</h2>
+            ${goal.description ? `<p class="modal-description">${escapeHtml(goal.description)}</p>` : ''}
+        </div>
+
+        <div class="modal-section" data-category="${goal.category}">
+            <h3 class="modal-section-title">📊 Edistyminen</h3>
+            <div class="modal-progress-bar">
+                <div class="modal-progress-fill" style="width: ${progress}%"></div>
+            </div>
+            <div class="modal-progress-stats">
+                <span>${progress}% valmis</span>
+                <span>Tavoite: ${formattedDeadline}</span>
+            </div>
+        </div>
+
+        ${goal.milestones.length > 0 ? `
+            <div class="modal-section" data-category="${goal.category}">
+                <h3 class="modal-section-title">🎯 Välitavoitteet</h3>
+                <ul class="milestones-list">
+                    ${goal.milestones.map(m => `
+                        <li class="milestone-item ${m.completed ? 'completed' : ''}" 
+                            onclick="toggleMilestone(${goal.id}, ${m.id})">
+                            <div class="milestone-checkbox">
+                                ${m.completed ? '✓' : ''}
+                            </div>
+                            <span class="milestone-text">${escapeHtml(m.text)}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            </div>
+        ` : ''}
+
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-primary" onclick="toggleGoalComplete(${goal.id}); closeModal();">
+                ${goal.completed ? '🔄 Merkitse kesken' : '✅ Merkitse valmiiksi'}
+            </button>
+            <button class="modal-btn modal-btn-danger" onclick="deleteGoal(${goal.id})">
+                🗑️ Poista tavoite
+            </button>
+        </div>
+    `;
+
+            elements.goalModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            elements.goalModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ===== Goal Actions =====
+        function toggleGoalComplete(goalId) {
+            const goal = goals.find(g => g.id === goalId);
+            if (goal) {
+                goal.completed = !goal.completed;
+                if (goal.completed) {
+                    // Mark all milestones as completed
+                    goal.milestones.forEach(m => m.completed = true);
+                }
+                saveGoals();
+                updateUI();
+            }
+        }
+
+        function toggleMilestone(goalId, milestoneId) {
+            const goal = goals.find(g => g.id === goalId);
+            if (goal) {
+                const milestone = goal.milestones.find(m => m.id === milestoneId);
+                if (milestone) {
+                    milestone.completed = !milestone.completed;
+
+                    // Check if all milestones are completed
+                    if (goal.milestones.every(m => m.completed)) {
+                        goal.completed = true;
+                    } else {
+                        goal.completed = false;
+                    }
+
+                    saveGoals();
+                    updateUI();
+                    openGoalModal(goalId); // Refresh modal
+                }
+            }
+        }
+
+        // ===== Confirm Modal State =====
+        let pendingDeleteGoalId = null;
+
+        function showConfirmModal(goalId) {
+            pendingDeleteGoalId = goalId;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function hideConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            pendingDeleteGoalId = null;
+        }
+
+        function confirmDeleteGoal() {
+            if (pendingDeleteGoalId !== null) {
+                goals = goals.filter(g => g.id !== pendingDeleteGoalId);
+                saveGoals();
+                updateUI();
+                closeModal();
+                hideConfirmModal();
+            }
+        }
+
+        function deleteGoal(goalId) {
+            showConfirmModal(goalId);
+        }
+
+        // Setup confirm modal event listeners
+        document.getElementById('confirmCancel').addEventListener('click', hideConfirmModal);
+        document.getElementById('confirmDelete').addEventListener('click', confirmDeleteGoal);
+        document.getElementById('confirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirmModal') hideConfirmModal();
+        });
+
+        // ===== Progress Updates =====
+        function updateProgressRing() {
+            if (goals.length === 0) {
+                elements.progressRing.style.strokeDashoffset = 534;
+                elements.progressPercentage.textContent = '0%';
+                return;
+            }
+
+            const totalProgress = goals.reduce((sum, goal) => sum + calculateGoalProgress(goal), 0);
+            const averageProgress = Math.round(totalProgress / goals.length);
+
+            // Calculate stroke dash offset (534 is the circumference)
+            const offset = 534 - (534 * averageProgress / 100);
+            elements.progressRing.style.strokeDashoffset = offset;
+            elements.progressPercentage.textContent = `${averageProgress}%`;
+        }
+
+        function updateYearProgress() {
+            const now = new Date();
+            const startOfYear = new Date(2026, 0, 1);
+            const endOfYear = new Date(2026, 11, 31, 23, 59, 59);
+
+            // Calculate year progress
+            const totalDays = (endOfYear - startOfYear) / (1000 * 60 * 60 * 24);
+            const daysPassed = Math.max(0, (now - startOfYear) / (1000 * 60 * 60 * 24));
+            const yearProgress = Math.min(100, Math.round((daysPassed / totalDays) * 100));
+
+            elements.yearProgressFill.style.width = `${yearProgress}%`;
+            elements.yearProgressLabel.textContent = `Vuodesta kulunut: ${yearProgress}%`;
+        }
+
+        function updateStats() {
+            const completedGoals = goals.filter(g => g.completed).length;
+            const totalProgress = goals.length > 0
+                ? Math.round(goals.reduce((sum, goal) => sum + calculateGoalProgress(goal), 0) / goals.length)
+                : 0;
+
+            elements.completedStat.querySelector('.stat-value').textContent = completedGoals;
+            elements.progressStat.querySelector('.stat-value').textContent = `${totalProgress}%`;
+        }
+
+        // ===== Progress Chart =====
+        const CATEGORY_COLORS = {
+            terveys: '#10b981',
+            työ: '#3b82f6',
+            oppiminen: '#f59e0b',
+            talous: '#22c55e',
+            ihmissuhteet: '#ec4899',
+            harrastukset: '#8b5cf6',
+            muu: '#6b7280'
+        };
+
+        function renderProgressChart() {
+            const chartContainer = document.getElementById('chartContainer');
+            const chartLegend = document.getElementById('chartLegend');
+            const chartSection = document.getElementById('progressChartSection');
+
+            if (goals.length === 0) {
+                chartSection.style.display = 'none';
+                return;
+            }
+
+            chartSection.style.display = 'block';
+
+            // Render legend (unique categories)
+            const uniqueCategories = [...new Set(goals.map(g => g.category))];
+            chartLegend.innerHTML = uniqueCategories.map(cat => {
+                const catInfo = CATEGORIES[cat];
+                return `
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background: ${CATEGORY_COLORS[cat]}"></div>
+                        <span>${catInfo.emoji} ${catInfo.name}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Sort goals by progress (descending)
+            const sortedGoals = [...goals].sort((a, b) =>
+                calculateGoalProgress(b) - calculateGoalProgress(a)
+            );
+
+            // Render chart rows
+            chartContainer.innerHTML = sortedGoals.map(goal => {
+                const progress = calculateGoalProgress(goal);
+                const cat = CATEGORIES[goal.category];
+                const color = CATEGORY_COLORS[goal.category];
+                const isCompleted = goal.completed || progress === 100;
+
+                return `
+                    <div class="chart-row">
+                        <div class="chart-goal-name" title="${escapeHtml(goal.title)}">
+                            <span class="chart-goal-emoji">${cat.emoji}</span>
+                            <span>${escapeHtml(goal.title)}</span>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar ${isCompleted ? 'completed' : ''}" 
+                                 style="width: ${progress}%; background: ${isCompleted ? '' : color}">
+                            </div>
+                        </div>
+                        <div class="chart-percentage" style="color: ${isCompleted ? 'var(--success)' : color}">
+                            ${progress}%
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== UI Updates =====
+        function updateUI() {
+            renderGoals();
+            updateProgressRing();
+            updateStats();
+            renderProgressChart();
+        }
+
+        // ===== Local Storage =====
+        function saveGoals() {
+            localStorage.setItem('tavoitteet2026', JSON.stringify(goals));
+        }
+
+        function loadGoals() {
+            const saved = localStorage.getItem('tavoitteet2026');
+            if (saved) {
+                try {
+                    goals = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Failed to load goals:', e);
+                    goals = [];
+                }
+            }
+        }
+
+        // ===== Utility Functions =====
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ===== Toast Notifications =====
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastMessage.textContent = message;
+            toastIcon.textContent = type === 'success' ? '✅' : '❌';
+
+            toast.classList.remove('toast-success', 'toast-error');
+            toast.classList.add(type === 'success' ? 'toast-success' : 'toast-error');
+            toast.classList.add('active');
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // ===== Export/Import Functions =====
+        function exportGoals() {
+            if (goals.length === 0) {
+                showToast('Ei tavoitteita vietäväksi', 'error');
+                return;
+            }
+
+            const dataStr = JSON.stringify({
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                goals: goals
+            }, null, 2);
+
+            // Generate filename with timestamp
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const filename = `tavoitteet - ${yyyy}-${mm}-${dd} ${hh}-${min}.json`;
+
+            // Use data URL approach which works better on file:// protocol
+            const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+
+            // For Chrome on file:// protocol, try alternative approach
+            try {
+                a.click();
+            } catch (e) {
+                // Fallback: open in new window for manual save
+                window.open(dataUrl, '_blank');
+            }
+
+            document.body.removeChild(a);
+
+            showToast(`${goals.length} tavoitetta viety onnistuneesti!`, 'success');
+        }
+
+        function importGoals(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    // Validate the data structure
+                    let importedGoals = [];
+                    if (Array.isArray(data)) {
+                        // Old format: just an array of goals
+                        importedGoals = data;
+                    } else if (data.goals && Array.isArray(data.goals)) {
+                        // New format: object with goals array
+                        importedGoals = data.goals;
+                    } else {
+                        throw new Error('Virheellinen tiedostomuoto');
+                    }
+
+                    // Validate each goal has required fields
+                    const validGoals = importedGoals.filter(g =>
+                        g.id && g.title && g.category && g.deadline
+                    );
+
+                    if (validGoals.length === 0) {
+                        throw new Error('Tiedostossa ei ole kelvollisia tavoitteita');
+                    }
+
+                    // Merge with existing goals or replace
+                    const existingIds = new Set(goals.map(g => g.id));
+                    const newGoals = validGoals.filter(g => !existingIds.has(g.id));
+                    const updatedGoals = validGoals.filter(g => existingIds.has(g.id));
+
+                    // Update existing goals
+                    updatedGoals.forEach(updated => {
+                        const index = goals.findIndex(g => g.id === updated.id);
+                        if (index !== -1) {
+                            goals[index] = updated;
+                        }
+                    });
+
+                    // Add new goals
+                    goals = [...goals, ...newGoals];
+
+                    saveGoals();
+                    updateUI();
+
+                    const message = newGoals.length > 0 && updatedGoals.length > 0
+                        ? `${newGoals.length} uutta, ${updatedGoals.length} päivitetty`
+                        : newGoals.length > 0
+                            ? `${newGoals.length} tavoitetta tuotu`
+                            : `${updatedGoals.length} tavoitetta päivitetty`;
+
+                    showToast(message, 'success');
+
+                } catch (error) {
+                    console.error('Import error:', error);
+                    showToast('Virhe tuonnissa: ' + error.message, 'error');
+                }
+            };
+
+            reader.readAsText(file);
+            event.target.value = ''; // Reset file input
+        }
+
+        // Setup export/import event listeners
+        document.getElementById('exportBtn').addEventListener('click', exportGoals);
+        document.getElementById('importBtn').addEventListener('click', () => {
+            document.getElementById('fileInput').click();
+        });
+        document.getElementById('fileInput').addEventListener('change', importGoals);
+
+        // ===== Initialize App =====
+        document.addEventListener('DOMContentLoaded', init);
+
+        // ===== Make functions globally accessible =====
+        window.toggleGoalComplete = toggleGoalComplete;
+        window.toggleMilestone = toggleMilestone;
+        window.deleteGoal = deleteGoal;
+        window.closeModal = closeModal;
+    </script>
+</body>
+
+</html>
